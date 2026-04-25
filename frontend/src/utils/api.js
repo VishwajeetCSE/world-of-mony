@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const API_BASE = 'http://localhost:5000/api';
+// Use VITE_API_URL for production, fallback to localhost for local development
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 export const fetchCurrencyData = async (baseCurrency = 'USD') => {
     try {
